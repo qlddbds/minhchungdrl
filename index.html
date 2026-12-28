@@ -315,6 +315,12 @@
           </div>
 
           <div class="mb-3 mt-3">
+            <label class="form-label small fw-bold"><i class="fas fa-graduation-cap text-success me-1"></i> Điểm trung bình học kỳ (hệ 4) *</label>
+            <input type="text" inputmode="decimal" id="sv-gpa" class="form-control fw-bold" placeholder="VD: 3.25 (nhập từ 0 đến 4.0)" required>
+            <div class="form-text">Bắt buộc nhập đối với tất cả sinh viên (dù có hay không nộp giấy xác nhận).</div>
+          </div>
+
+          <div class="mb-3 mt-3">
             <label class="form-label small fw-bold"><i class="fab fa-google-drive text-primary me-1"></i> Link Google Drive minh chứng *</label>
             <input type="url" id="sv-link" class="form-control" placeholder="https://drive.google.com/drive/folders/..." required>
             <div class="form-text">Chứa tất cả file minh chứng &amp; ảnh chụp giấy xác nhận đã ký.</div>
@@ -461,10 +467,17 @@
         return Swal.fire({ icon: 'warning', title: 'Chưa trả lời câu hỏi', text: 'Vui lòng chọn bạn có nộp giấy xác nhận hay không!', confirmButtonColor: '#0f5132' });
       }
 
+      const rawGpa = document.getElementById('sv-gpa').value.trim().replace(',', '.');
+      const gpaNum = parseFloat(rawGpa);
+      if (rawGpa === '' || isNaN(gpaNum) || gpaNum < 0 || gpaNum > 4) {
+        return Swal.fire({ icon: 'warning', title: 'Điểm TB không hợp lệ', text: 'Vui lòng nhập điểm trung bình học kỳ hệ 4 (từ 0.00 đến 4.00)!', confirmButtonColor: '#0f5132' });
+      }
+
       const payload = {
         mssv: document.getElementById('sv-mssv').value.trim(),
         hoTen: document.getElementById('sv-hoten').value.trim(),
         lop: document.getElementById('sv-lop').value,
+        diemTB: gpaNum.toFixed(2),
         mucNCKH: isYes && document.getElementById('chk-nckh').checked,
         mucCLB: isYes && document.getElementById('chk-clb').checked,
         mucChucVu: isYes && document.getElementById('chk-chucvu').checked,
