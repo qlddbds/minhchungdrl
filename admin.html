@@ -176,6 +176,7 @@
                 <th>MSSV</th>
                 <th>Họ tên</th>
                 <th>Lớp</th>
+                <th>ĐTB (hệ 4)</th>
                 <th>2.2 NCKH</th>
                 <th>2.2 CLB</th>
                 <th>5.2 Chức vụ</th>
@@ -455,7 +456,7 @@
       const list = getFilteredSubmissions();
       const tbody = document.getElementById('evidence-tbody');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${isP0 ? 13 : 12}" class="text-muted py-4">Không có sinh viên nào phù hợp với bộ lọc.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${isP0 ? 14 : 13}" class="text-muted py-4">Không có sinh viên nào phù hợp với bộ lọc.</td></tr>`;
         return;
       }
 
@@ -484,7 +485,8 @@
             <td>${s.thoiGian || '—'}</td>
             <td class="fw-bold">${s.mssv}</td>
             <td class="text-start">${s.hoTen}</td>
-            <td><span class="badge bg-info text-dark">${s.lop}</span></td>
+            <<td><span class="badge bg-info text-dark">${s.lop}</span></td>
+            <td class="fw-bold text-primary">${s.diemTB || '—'}</td>
             <td>${s.daNop ? tick(s.mucNCKH) : '—'}</td>
             <td>${s.daNop ? tick(s.mucCLB) : '—'}</td>
             <td>${s.daNop ? tick(s.mucChucVu) : '—'}</td>
@@ -561,6 +563,7 @@
         'MSSV': s.mssv,
         'Họ và tên': s.hoTen,
         'Lớp': s.lop,
+        'ĐTB (hệ 4)': s.diemTB || '',
         '2.2 NCKH': s.mucNCKH ? 'Có' : '',
         '2.2 CLB/Tổ/Đội': s.mucCLB ? 'Có' : '',
         '5.2 Chức vụ': s.mucChucVu ? 'Có' : '',
