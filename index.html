@@ -380,7 +380,23 @@
         });
       }
     }
-
+    
+        function showAuthorInfo() {
+      Swal.fire({
+        icon: 'info',
+        title: 'THÔNG TIN TÁC GIẢ',
+        html: `
+          <div class="author-info-card">
+            <div><b>Họ và tên:</b> Huỳnh Quốc Việt</div>
+            <div><b>MSSV:</b> 24124226</div>
+            <div><b>Chức vụ:</b> Phó Bí thư Đoàn khoa Quản lý đất đai và Bất động sản</div>
+            <div><b>Email:</b> <a href="mailto:viethuynh@tuoitrenonglam.com">viethuynh@tuoitrenonglam.com</a></div>
+          </div>
+        `,
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#0d7a52'
+      });
+    }
     async function lookupStudent() {
       const mssv = document.getElementById('sv-mssv').value.trim().toUpperCase();
       const msg = document.getElementById('lookup-msg');
